@@ -1,0 +1,680 @@
+{
+ "env": {
+  "machine": "arm64",
+  "python": "3.14.6",
+  "threads": 4,
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+ },
+ "facts": {
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "parameters": 596049920,
+  "layers": 28,
+  "hidden_size": 1024,
+  "attention_heads": 16,
+  "kv_heads": 8,
+  "vocab_size": 151936,
+  "max_context": 32768,
+  "file_bytes": 1192135096,
+  "stored_dtype": "torch.float32"
+ },
+ "kv_formula": {
+  "float32": {
+   "layers": 28,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "dtype_bytes": 4,
+   "bytes_per_token": 229376,
+   "mib_at": {
+    "1024": 224.0,
+    "8192": 1792.0,
+    "32768": 7168.0
+   }
+  },
+  "bfloat16": {
+   "layers": 28,
+   "kv_heads": 8,
+   "head_dim": 128,
+   "dtype_bytes": 2,
+   "bytes_per_token": 114688,
+   "mib_at": {
+    "1024": 112.0,
+    "8192": 896.0,
+    "32768": 3584.0
+   }
+  }
+ },
+ "prefill_decode": [
+  {
+   "tokens": 128,
+   "prefill_ms": 184.1,
+   "prefill_tok_s": 695.2,
+   "decode_ms": 39.59,
+   "decode_tok_s": 25.3,
+   "cache_bytes": 33030144,
+   "cache_bytes_per_token": 229376.0
+  },
+  {
+   "tokens": 1024,
+   "prefill_ms": 1043.2,
+   "prefill_tok_s": 981.6,
+   "decode_ms": 46.5,
+   "decode_tok_s": 21.5,
+   "cache_bytes": 238551040,
+   "cache_bytes_per_token": 229376.0
+  },
+  {
+   "tokens": 4096,
+   "prefill_ms": 5074.1,
+   "prefill_tok_s": 807.2,
+   "decode_ms": 78.95,
+   "decode_tok_s": 12.7,
+   "cache_bytes": 943194112,
+   "cache_bytes_per_token": 229376.0
+  }
+ ],
+ "bandwidth": {
+  "gb_per_s": 73.4
+ },
+ "ceiling": {
+  "params": 596049920,
+  "by_dtype": {
+   "float32": {
+    "gb": 2.38,
+    "ceiling_tok_s": 30.8
+   },
+   "bfloat16": {
+    "gb": 1.19,
+    "ceiling_tok_s": 61.6
+   },
+   "int4": {
+    "gb": 0.3,
+    "ceiling_tok_s": 246.3
+   }
+  },
+  "measured_float32_tok_s": 25.3
+ },
+ "cache": {
+  "prompt_tokens": 256,
+  "steps": 48,
+  "no_cache_ms": [
+   288.8,
+   303.4,
+   303.6,
+   304.4,
+   305.0,
+   305.3,
+   306.0,
+   307.2,
+   305.9,
+   325.2,
+   315.8,
+   311.5,
+   308.5,
+   315.8,
+   334.6,
+   312.7,
+   331.3,
+   313.3,
+   320.0,
+   313.4,
+   311.0,
+   315.5,
+   314.2,
+   313.9,
+   319.0,
+   316.3,
+   309.1,
+   310.0,
+   309.2,
+   312.0,
+   311.1,
+   312.2,
+   308.3,
+   326.2,
+   325.7,
+   326.3,
+   324.3,
+   328.2,
+   326.6,
+   326.9,
+   325.1,
+   328.9,
+   327.5,
+   327.8,
+   326.7,
+   334.6,
+   328.2,
+   328.8
+  ],
+  "cache_ms": [
+   282.0,
+   41.2,
+   40.3,
+   39.7,
+   39.5,
+   40.7,
+   39.7,
+   39.6,
+   40.1,
+   40.7,
+   40.3,
+   40.1,
+   40.2,
+   40.0,
+   39.7,
+   40.0,
+   40.4,
+   40.0,
+   39.6,
+   40.1,
+   40.0,
+   40.2,
+   39.7,
+   40.2,
+   40.0,
+   39.9,
+   40.0,
+   40.4,
+   39.9,
+   40.0,
+   40.5,
+   40.1,
+   39.7,
+   40.3,
+   40.4,
+   40.5,
+   40.4,
+   40.4,
+   40.1,
+   39.8,
+   39.8,
+   40.9,
+   39.9,
+   40.0,
+   40.3,
+   40.7,
+   40.1,
+   39.8
+  ],
+  "no_cache_total_s": 15.21,
+  "cache_total_s": 2.17,
+  "same_tokens": true
+ },
+ "batch": [
+  {
+   "batch": 1,
+   "step_ms": 39.3,
+   "tok_s": 25.4
+  },
+  {
+   "batch": 2,
+   "step_ms": 90.4,
+   "tok_s": 22.1
+  },
+  {
+   "batch": 4,
+   "step_ms": 90.1,
+   "tok_s": 44.4
+  },
+  {
+   "batch": 8,
+   "step_ms": 90.6,
+   "tok_s": 88.3
+  },
+  {
+   "batch": 16,
+   "step_ms": 109.4,
+   "tok_s": 146.2
+  },
+  {
+   "batch": 32,
+   "step_ms": 148.4,
+   "tok_s": 215.7
+  }
+ ],
+ "serving": {
+  "requests": 200,
+  "slots": 16,
+  "length_median": 93,
+  "length_max": 545,
+  "static": {
+   "steps": 4800,
+   "slot_use": 0.335,
+   "tokens": 25708
+  },
+  "continuous": {
+   "steps": 1865,
+   "slot_use": 0.862,
+   "tokens": 25708
+  },
+  "memory": {
+   "used": 25708,
+   "upfront": 409600,
+   "paged": 27056,
+   "upfront_waste": 0.937,
+   "paged_waste": 0.05
+  }
+ },
+ "temperature": {
+  "prompt": "My favourite thing to do on a rainy day is",
+  "logits_top": [
+   22.61,
+   20.42,
+   20.25,
+   19.64,
+   19.35,
+   18.75,
+   18.71,
+   18.58
+  ],
+  "rows": [
+   {
+    "t": 0.3,
+    "top": [
+     [
+      " to",
+      0.9989
+     ],
+     [
+      " sit",
+      0.0007
+     ],
+     [
+      " go",
+      0.0004
+     ],
+     [
+      " take",
+      0.0
+     ],
+     [
+      " walk",
+      0.0
+     ],
+     [
+      " watch",
+      0.0
+     ],
+     [
+      " just",
+      0.0
+     ],
+     [
+      " spend",
+      0.0
+     ]
+    ],
+    "entropy_bits": 0.01,
+    "tokens_for_90": 1,
+    "endings": [
+     " to sit on the beach and read a book. I love",
+     " to go to the cinema. I usually go to the cinema",
+     " to go to the beach. I love the feeling of the"
+    ]
+   },
+   {
+    "t": 0.7,
+    "top": [
+     [
+      " to",
+      0.858
+     ],
+     [
+      " sit",
+      0.0374
+     ],
+     [
+      " go",
+      0.0294
+     ],
+     [
+      " take",
+      0.0123
+     ],
+     [
+      " walk",
+      0.0081
+     ],
+     [
+      " watch",
+      0.0035
+     ],
+     [
+      " just",
+      0.0033
+     ],
+     [
+      " spend",
+      0.0027
+     ]
+    ],
+    "entropy_bits": 1.24,
+    "tokens_for_90": 3,
+    "endings": [
+     " to paint my house. There is something magical about the idea",
+     " to make a coffee mug with a panoramic view. It is",
+     " to play in the garden. It's a great way to"
+    ]
+   },
+   {
+    "t": 1.0,
+    "top": [
+     [
+      " to",
+      0.497
+     ],
+     [
+      " sit",
+      0.0554
+     ],
+     [
+      " go",
+      0.0468
+     ],
+     [
+      " take",
+      0.0254
+     ],
+     [
+      " walk",
+      0.019
+     ],
+     [
+      " watch",
+      0.0105
+     ],
+     [
+      " just",
+      0.01
+     ],
+     [
+      " spend",
+      0.0088
+     ]
+    ],
+    "entropy_bits": 4.81,
+    "tokens_for_90": 165,
+    "endings": [
+     " look through my book collection for a diverse selection of books to",
+     " to sit on the ledge that overlooks the blackwater of",
+     " to sit on my sofa and watch the *tragic*"
+    ]
+   },
+   {
+    "t": 1.5,
+    "top": [
+     [
+      " to",
+      0.098
+     ],
+     [
+      " sit",
+      0.0227
+     ],
+     [
+      " go",
+      0.0203
+     ],
+     [
+      " take",
+      0.0135
+     ],
+     [
+      " walk",
+      0.0111
+     ],
+     [
+      " watch",
+      0.0075
+     ],
+     [
+      " just",
+      0.0073
+     ],
+     [
+      " spend",
+      0.0067
+     ]
+    ],
+    "entropy_bits": 10.66,
+    "tokens_for_90": 5576,
+    "endings": [
+     " ranhydroliga.\nRun drowned, underwater palace earth phone doc",
+     " play eight listener renewชิ้นเห四季↻ phraseauto hacen be",
+     " to wish someone goodbye before driving into al@ment hal//"
+    ]
+   }
+  ]
+ },
+ "truncation": [
+  {
+   "prompt": "confident",
+   "t": 0.7,
+   "top1": 0.623,
+   "top_k_40": 40,
+   "top_p_0.9": 6,
+   "min_p_0.05": 4,
+   "min_p_0.05_mass": 0.862
+  },
+  {
+   "prompt": "confident",
+   "t": 1.0,
+   "top1": 0.346,
+   "top_k_40": 40,
+   "top_p_0.9": 67,
+   "min_p_0.05": 7,
+   "min_p_0.05_mass": 0.684
+  },
+  {
+   "prompt": "confident",
+   "t": 1.5,
+   "top1": 0.088,
+   "top_k_40": 40,
+   "top_p_0.9": 5369,
+   "min_p_0.05": 24,
+   "min_p_0.05_mass": 0.358
+  },
+  {
+   "prompt": "open",
+   "t": 0.7,
+   "top1": 0.858,
+   "top_k_40": 40,
+   "top_p_0.9": 3,
+   "min_p_0.05": 1,
+   "min_p_0.05_mass": 0.858
+  },
+  {
+   "prompt": "open",
+   "t": 1.0,
+   "top1": 0.497,
+   "top_k_40": 40,
+   "top_p_0.9": 165,
+   "min_p_0.05": 4,
+   "min_p_0.05_mass": 0.625
+  },
+  {
+   "prompt": "open",
+   "t": 1.5,
+   "top1": 0.098,
+   "top_k_40": 40,
+   "top_p_0.9": 5576,
+   "min_p_0.05": 15,
+   "min_p_0.05_mass": 0.228
+  }
+ ],
+ "repetition": {
+  "prompt": "I am so happy because",
+  "penalty_value": 1.3,
+  "plain": {
+   "text": " I have a new friend. I have a new friend. I have a new friend. I have a new friend. I have a new friend. I have a new friend. I have a new friend. I have a new friend.",
+   "repeat_3gram": 0.87
+  },
+  "penalty": {
+   "text": " I have a new friend. He is my best classmate and he has been very helpful to me in many ways.\nHe always helps with his homework, but also gives us advice on how we can do better at school or what subjects are",
+   "repeat_3gram": 0.0
+  }
+ },
+ "logprobs": {
+  "prompt": "The capital of France is",
+  "rows": [
+   [
+    " Paris",
+    -1.062,
+    " ____",
+    -2.209
+   ],
+   [
+    ".",
+    -0.846,
+    ",",
+    -0.981
+   ],
+   [
+    " The",
+    -1.954,
+    " It",
+    -2.348
+   ],
+   [
+    " capital",
+    -0.498,
+    " largest",
+    -3.379
+   ],
+   [
+    " of",
+    -0.035,
+    " city",
+    -4.075
+   ],
+   [
+    " Germany",
+    -1.946,
+    " Spain",
+    -1.968
+   ],
+   [
+    " is",
+    -0.012,
+    ",",
+    -5.596
+   ],
+   [
+    " Berlin",
+    -0.481,
+    " Hamburg",
+    -2.83
+   ]
+  ],
+  "sum_logprob": -6.834
+ },
+ "structured": {
+  "prompt": "Q: In which city and country is the Eiffel Tower?\nA (as JSON): ",
+  "free": " {\"name\": \"Eiffel Tower\", \"city\": \"Paris\", \"country\": \"France\"}<|endoftext|>Human beings",
+  "constrained": "{\"city\": \"Paris, France\", \"country\": \"France\"}",
+  "legal_tokens": 148575,
+  "vocab": 151669,
+  "forced_tokens": 9,
+  "generated_tokens": 4
+ },
+ "determinism": {
+  "prompt": "My favourite thing to do on a rainy day is",
+  "n": 100,
+  "temp": 0.8,
+  "distinct_sampled": 100,
+  "most_common": [
+   [
+    " to take a walk in Ithaca, NY. This",
+    1
+   ],
+   [
+    " to put on a pair of gloves and sit on the couch",
+    1
+   ],
+   [
+    " go on a walk. I've always loved the feeling of",
+    1
+   ],
+   [
+    " to read a mystery book. I love the suspense and the",
+    1
+   ],
+   [
+    " to get home, wash my hair and enjoy a cup of",
+    1
+   ]
+  ],
+  "distinct_greedy": 1,
+  "greedy_text": " to go to the beach. I love the feeling of the",
+  "batch_vs_single": {
+   "2": {
+    "max_abs_diff": 0.0,
+    "same_top": true
+   },
+   "7": {
+    "max_abs_diff": 0.0,
+    "same_top": true
+   },
+   "32": {
+    "max_abs_diff": 0.0,
+    "same_top": true
+   }
+  }
+ },
+ "speculative": {
+  "prompt": "Photosynthesis is the process by which green plants",
+  "draft": "Qwen/Qwen3-0.6B-Base",
+  "target": "Qwen/Qwen3-1.7B-Base",
+  "target_params": 1720574976,
+  "steps": 48,
+  "target_ms": 109.8,
+  "target_sampled_ms": 107.2,
+  "draft_ms": 40.4,
+  "text": " and some other organisms use sunlight to synthesize foods from carbon dioxide and water. Photosynthesis has two main stages, the light-dependent reactions and the Calvin cycle. In the light-dependent reactions, light energy is converted into chemical energy in the form",
+  "rows": [
+   {
+    "k": 2,
+    "greedy": {
+     "acceptance": 0.667,
+     "tokens_per_round": 2.33,
+     "ms_per_token": 124.1
+    },
+    "greedy_same_as_target": true,
+    "sampled": {
+     "acceptance": 0.861,
+     "tokens_per_round": 2.72,
+     "ms_per_token": 108.3
+    }
+   },
+   {
+    "k": 4,
+    "greedy": {
+     "acceptance": 0.607,
+     "tokens_per_round": 3.43,
+     "ms_per_token": 104.7
+    },
+    "greedy_same_as_target": true,
+    "sampled": {
+     "acceptance": 0.562,
+     "tokens_per_round": 3.25,
+     "ms_per_token": 110.1
+    }
+   },
+   {
+    "k": 6,
+    "greedy": {
+     "acceptance": 0.528,
+     "tokens_per_round": 4.17,
+     "ms_per_token": 103.7
+    },
+    "greedy_same_as_target": true,
+    "sampled": {
+     "acceptance": 0.5,
+     "tokens_per_round": 4.0,
+     "ms_per_token": 109.1
+    }
+   }
+  ]
+ }
+}

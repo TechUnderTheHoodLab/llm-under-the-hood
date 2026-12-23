@@ -1,0 +1,47 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Lab data: downloaded or regenerated, never committed
+data/
+.cache/
+runs/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+# Personal AI notes and personal skills (name them <skill>-local)
+CLAUDE.local.md
+.claude/skills/*-local/
+
+# Media never belongs in this repo
+*.wav
+*.mp3
+*.mp4
+*.m4a
+
+# Optional local knowledge graph (graphify): regenerate locally, never commit
+graphify-out/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keys, credentials and the local list of personal words (see .claude/skills/public-safety-check)
+.claude/private-patterns.local
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+.netrc

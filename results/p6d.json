@@ -1,0 +1,165 @@
+{
+ "env": {
+  "machine": "arm64",
+  "python": "3.14.6",
+  "threads": 4,
+  "numpy": "2.5.5"
+ },
+ "docs": 2350,
+ "base": 2000,
+ "planted": 350,
+ "rows_per_band": 4,
+ "bands": 16,
+ "threshold": 0.8,
+ "by_rate": [
+  {
+   "edit_rate": 0.0,
+   "pairs": 50,
+   "jaccard_mean": 1.0,
+   "minhash_estimate_mean": 1.0,
+   "candidate_share": 1.0,
+   "removed_share": 1.0,
+   "theory_candidate": 1.0
+  },
+  {
+   "edit_rate": 0.02,
+   "pairs": 60,
+   "jaccard_mean": 0.82,
+   "minhash_estimate_mean": 0.815,
+   "candidate_share": 1.0,
+   "removed_share": 0.817,
+   "theory_candidate": 1.0
+  },
+  {
+   "edit_rate": 0.05,
+   "pairs": 60,
+   "jaccard_mean": 0.634,
+   "minhash_estimate_mean": 0.638,
+   "candidate_share": 0.95,
+   "removed_share": 0.0,
+   "theory_candidate": 0.94
+  },
+  {
+   "edit_rate": 0.1,
+   "pairs": 60,
+   "jaccard_mean": 0.411,
+   "minhash_estimate_mean": 0.41,
+   "candidate_share": 0.333,
+   "removed_share": 0.0,
+   "theory_candidate": 0.372
+  },
+  {
+   "edit_rate": 0.2,
+   "pairs": 60,
+   "jaccard_mean": 0.189,
+   "minhash_estimate_mean": 0.191,
+   "candidate_share": 0.033,
+   "removed_share": 0.0,
+   "theory_candidate": 0.02
+  },
+  {
+   "edit_rate": 0.3,
+   "pairs": 60,
+   "jaccard_mean": 0.085,
+   "minhash_estimate_mean": 0.079,
+   "candidate_share": 0.0,
+   "removed_share": 0.0,
+   "theory_candidate": 0.001
+  }
+ ],
+ "s_curve": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.05,
+   0.0
+  ],
+  [
+   0.1,
+   0.002
+  ],
+  [
+   0.15,
+   0.008
+  ],
+  [
+   0.2,
+   0.025
+  ],
+  [
+   0.25,
+   0.061
+  ],
+  [
+   0.3,
+   0.122
+  ],
+  [
+   0.35,
+   0.215
+  ],
+  [
+   0.4,
+   0.34
+  ],
+  [
+   0.45,
+   0.488
+  ],
+  [
+   0.5,
+   0.644
+  ],
+  [
+   0.55,
+   0.785
+  ],
+  [
+   0.6,
+   0.891
+  ],
+  [
+   0.65,
+   0.957
+  ],
+  [
+   0.7,
+   0.988
+  ],
+  [
+   0.75,
+   0.998
+  ],
+  [
+   0.8,
+   1.0
+  ],
+  [
+   0.85,
+   1.0
+  ],
+  [
+   0.9,
+   1.0
+  ],
+  [
+   0.95,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ]
+ ],
+ "candidate_pairs": 195,
+ "false_candidates": 0,
+ "false_removed": 0,
+ "all_pairs": 2760075,
+ "example": {
+  "a": "One day, a chubby cat named Tom went to a fun event. At the event, there were many games and toys for Tom to play with. He was very happy and excited to be there.\nAs Tom was playing, he saw a big box ",
+  "b": "One day, pasta?\" chubby cat named Tom Look to a fun pumpkin At the event, skirt were many games and toys for Tom to play with. He picnic. very happy and excited to be there. As Tom was playing, he saw",
+  "jaccard": 0.367
+ }
+}

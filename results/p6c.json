@@ -1,0 +1,238 @@
+{
+ "env": {
+  "machine": "arm64",
+  "python": "3.14.6",
+  "threads": 4,
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+ },
+ "config": {
+  "chosen": {
+   "vocab_size": 151936,
+   "hidden_size": 1024,
+   "num_hidden_layers": 28,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 8,
+   "head_dim": 128,
+   "intermediate_size": 3072,
+   "max_position_embeddings": 32768,
+   "rms_norm_eps": 1e-06,
+   "tie_word_embeddings": true,
+   "initializer_range": 0.02,
+   "rope_theta": 1000000
+  },
+  "computed": {
+   "query_width": 2048,
+   "kv_width": 1024,
+   "queries_per_kv_head": 2,
+   "ffn_ratio": 3.0,
+   "rope_pairs": 64,
+   "rope_slowest_wavelength": 5063256,
+   "kv_bytes_per_token_bf16": 114688,
+   "params": {
+    "embedding": 155582464,
+    "attention_per_layer": 6291712,
+    "mlp_per_layer": 9437184,
+    "norms_per_layer": 2048,
+    "lm_head": 0,
+    "total": 596049920
+   },
+   "mlp_share": 0.443,
+   "embedding_share": 0.261
+  },
+  "real_params": 596049920
+ },
+ "config_2026": {
+  "model": "Qwen4-35B-A3B",
+  "added": {
+   "image_token_id": 248056,
+   "language_model_only": false,
+   "video_token_id": 248057,
+   "vision_end_token_id": 248054,
+   "vision_start_token_id": 248053,
+   "full_attention_interval": 4,
+   "hc_count": 4,
+   "hc_lowrank": 256,
+   "heads_per_ngram": 8,
+   "indexer_budget": 2048,
+   "indexer_compress_ratio": 4,
+   "indexer_head_dim": 128,
+   "indexer_kv_heads": 1,
+   "indexer_n_heads": 4,
+   "linear_conv_kernel_dim": 4,
+   "linear_key_head_dim": 128,
+   "linear_num_key_heads": 16,
+   "linear_num_value_heads": 32,
+   "linear_value_head_dim": 128,
+   "make_ngram_vocab_size_divisible_by": 512,
+   "mamba_ssm_dtype": "float32",
+   "moe_intermediate_size": 512,
+   "mtp": {
+    "keys": [
+     "hybrid",
+     "layer_types",
+     "mtp_use_hidden_state_from_layer",
+     "num_hidden_layers",
+     "rope_theta"
+    ]
+   },
+   "mtp_num_hidden_layers": 1,
+   "mtp_use_dedicated_embeddings": false,
+   "ngram_size": 3,
+   "ngram_vocab_size_base": 10000000,
+   "num_experts": 256,
+   "num_experts_per_tok": 8,
+   "output_gate_type": "sigmoid",
+   "output_router_logits": false,
+   "partial_rotary_factor": 0.25,
+   "ple_conv_kernel_size": 4,
+   "ple_embed_dim": 2048,
+   "ple_layer_ids": {
+    "list_of": 1,
+    "first": [
+     2
+    ]
+   },
+   "router_aux_loss_coef": 0.001,
+   "shared_expert_intermediate_size": 512,
+   "split_ngram_parts": 128
+  },
+  "changed": {
+   "tie_word_embeddings": [
+    true,
+    false
+   ],
+   "bos_token_id": [
+    151643,
+    248044
+   ],
+   "eos_token_id": [
+    151643,
+    248044
+   ],
+   "head_dim": [
+    128,
+    256
+   ],
+   "hidden_size": [
+    1024,
+    2048
+   ],
+   "max_position_embeddings": [
+    32768,
+    1048576
+   ],
+   "num_hidden_layers": [
+    28,
+    40
+   ],
+   "num_key_value_heads": [
+    8,
+    2
+   ],
+   "vocab_size": [
+    151936,
+    248320
+   ]
+  }
+ },
+ "budget": [
+  {
+   "model": "Llama 3 8B (2024)",
+   "params": 8030000000.0,
+   "active": 8030000000.0,
+   "tokens": 15000000000000.0,
+   "gpu_hours": 1300000.0,
+   "gpu": "H100",
+   "flops": 7.227e+23,
+   "tokens_per_param": 1868,
+   "chinchilla_tokens": 160600000000.0,
+   "est_gpu_hours_at_mfu": 507457,
+   "implied_tflops_per_gpu": 154
+  },
+  {
+   "model": "DeepSeek-V3 (Dec 2024)",
+   "params": 671000000000.0,
+   "active": 37000000000.0,
+   "tokens": 14800000000000.0,
+   "gpu_hours": 2788000.0,
+   "gpu": "H800",
+   "flops": 3.2856e+24,
+   "tokens_per_param": 400,
+   "chinchilla_tokens": 740000000000.0,
+   "est_gpu_hours_at_mfu": 2307044,
+   "implied_tflops_per_gpu": 327
+  },
+  {
+   "model": "Qwen3 dense (2025)",
+   "params": 600000000.0,
+   "active": 600000000.0,
+   "tokens": 36000000000000.0,
+   "gpu_hours": null,
+   "gpu": null,
+   "flops": 1.296e+23,
+   "tokens_per_param": 60000,
+   "chinchilla_tokens": 12000000000.0,
+   "est_gpu_hours_at_mfu": 91001
+  },
+  {
+   "model": "Kimi K2 (2025)",
+   "params": 1040000000000.0,
+   "active": 32000000000.0,
+   "tokens": 15500000000000.0,
+   "gpu_hours": null,
+   "gpu": null,
+   "flops": 2.976e+24,
+   "tokens_per_param": 484,
+   "chinchilla_tokens": 640000000000.0,
+   "est_gpu_hours_at_mfu": 2089653
+  }
+ ],
+ "memory": {
+  "Qwen3-0.6B": {
+   "parts": {
+    "weight_bf16": 2,
+    "gradient_bf16": 2,
+    "master_fp32": 4,
+    "adam_m_fp32": 4,
+    "adam_v_fp32": 4
+   },
+   "adamw_bytes": 16,
+   "muon_bytes": 12,
+   "inference_bf16_bytes": 2,
+   "adamw_gib": 8.88,
+   "muon_gib": 6.66,
+   "inference_gib": 1.11
+  },
+  "8B": {
+   "parts": {
+    "weight_bf16": 2,
+    "gradient_bf16": 2,
+    "master_fp32": 4,
+    "adam_m_fp32": 4,
+    "adam_v_fp32": 4
+   },
+   "adamw_bytes": 16,
+   "muon_bytes": 12,
+   "inference_bf16_bytes": 2,
+   "adamw_gib": 119.66,
+   "muon_gib": 89.74,
+   "inference_gib": 14.96
+  },
+  "DeepSeek-V3 671B": {
+   "parts": {
+    "weight_bf16": 2,
+    "gradient_bf16": 2,
+    "master_fp32": 4,
+    "adam_m_fp32": 4,
+    "adam_v_fp32": 4
+   },
+   "adamw_bytes": 16,
+   "muon_bytes": 12,
+   "inference_bf16_bytes": 2,
+   "adamw_gib": 9998.68,
+   "muon_gib": 7499.01,
+   "inference_gib": 1249.83
+  }
+ }
+}

@@ -1,0 +1,661 @@
+{
+ "env": {
+  "machine": "arm64",
+  "python": "3.14.6",
+  "threads": 4,
+  "tiktoken": "0.14.0",
+  "tokenizers": "0.23.3"
+ },
+ "bpe_toy": {
+  "corpus": {
+   "low": 5,
+   "lower": 2,
+   "newest": 6,
+   "widest": 3
+  },
+  "start_vocab": [
+   "d",
+   "e",
+   "i",
+   "l",
+   "n",
+   "o",
+   "r",
+   "s",
+   "t",
+   "w"
+  ],
+  "merges": [
+   {
+    "pair": [
+     "e",
+     "s"
+    ],
+    "count": 9,
+    "vocab_size": 11
+   },
+   {
+    "pair": [
+     "es",
+     "t"
+    ],
+    "count": 9,
+    "vocab_size": 12
+   },
+   {
+    "pair": [
+     "l",
+     "o"
+    ],
+    "count": 7,
+    "vocab_size": 13
+   },
+   {
+    "pair": [
+     "lo",
+     "w"
+    ],
+    "count": 7,
+    "vocab_size": 14
+   },
+   {
+    "pair": [
+     "e",
+     "w"
+    ],
+    "count": 6,
+    "vocab_size": 15
+   },
+   {
+    "pair": [
+     "ew",
+     "est"
+    ],
+    "count": 6,
+    "vocab_size": 16
+   },
+   {
+    "pair": [
+     "n",
+     "ewest"
+    ],
+    "count": 6,
+    "vocab_size": 17
+   },
+   {
+    "pair": [
+     "d",
+     "est"
+    ],
+    "count": 3,
+    "vocab_size": 18
+   },
+   {
+    "pair": [
+     "i",
+     "dest"
+    ],
+    "count": 3,
+    "vocab_size": 19
+   },
+   {
+    "pair": [
+     "w",
+     "idest"
+    ],
+    "count": 3,
+    "vocab_size": 20
+   }
+  ],
+  "split": {
+   "low": [
+    "low"
+   ],
+   "lower": [
+    "low",
+    "e",
+    "r"
+   ],
+   "newest": [
+    "newest"
+   ],
+   "widest": [
+    "widest"
+   ],
+   "lowest": [
+    "low",
+    "est"
+   ],
+   "newer": [
+    "n",
+    "ew",
+    "e",
+    "r"
+   ],
+   "wider": [
+    "w",
+    "i",
+    "d",
+    "e",
+    "r"
+   ]
+  },
+  "final_vocab": 20
+ },
+ "samples": {
+  "en": {
+   "chars": 300,
+   "bytes": 300,
+   "words": 56
+  },
+  "vi": {
+   "chars": 305,
+   "bytes": 409,
+   "words": 67
+  },
+  "code": {
+   "chars": 197,
+   "bytes": 197,
+   "words": 27
+  },
+  "numbers": {
+   "chars": 87,
+   "bytes": 87,
+   "words": 14
+  }
+ },
+ "tokenizers": {
+  "GPT-4o (o200k_base)": {
+   "vocab_size": 200019,
+   "tokens": {
+    "en": 64,
+    "vi": 89,
+    "code": 55,
+    "numbers": 38
+   },
+   "vi_over_en": 1.39,
+   "showcase": {
+    "hello": [
+     "hello"
+    ],
+    " hello": [
+     " hello"
+    ],
+    " Hello": [
+     " Hello"
+    ],
+    " HELLO": [
+     " HEL",
+     "LO"
+    ],
+    " strawberry": [
+     " strawberry"
+    ],
+    " unbelievable": [
+     " unbelievable"
+    ],
+    " 1234567": [
+     " ",
+     "123",
+     "456",
+     "7"
+    ],
+    " 2026": [
+     " ",
+     "202",
+     "6"
+    ],
+    " nghiêng": [
+     " nghi",
+     "êng"
+    ],
+    " Hà Nội": [
+     " Hà",
+     " Nội"
+    ]
+   },
+   "first_sentence_vi": [
+    "M",
+    "ô",
+    " hình",
+    " ng",
+    "ôn",
+    " ng",
+    "ữ",
+    " đọc",
+    " văn",
+    " bản",
+    " dưới",
+    " dạng",
+    " token",
+    "."
+   ],
+   "first_sentence_en": [
+    "A",
+    " language",
+    " model",
+    " reads",
+    " text",
+    " as",
+    " tokens",
+    "."
+   ]
+  },
+  "GPT-4 (cl100k_base)": {
+   "vocab_size": 100277,
+   "tokens": {
+    "en": 65,
+    "vi": 148,
+    "code": 55,
+    "numbers": 38
+   },
+   "vi_over_en": 2.28,
+   "showcase": {
+    "hello": [
+     "hello"
+    ],
+    " hello": [
+     " hello"
+    ],
+    " Hello": [
+     " Hello"
+    ],
+    " HELLO": [
+     " HEL",
+     "LO"
+    ],
+    " strawberry": [
+     " strawberry"
+    ],
+    " unbelievable": [
+     " unbelievable"
+    ],
+    " 1234567": [
+     " ",
+     "123",
+     "456",
+     "7"
+    ],
+    " 2026": [
+     " ",
+     "202",
+     "6"
+    ],
+    " nghiêng": [
+     " n",
+     "ghi",
+     "ê",
+     "ng"
+    ],
+    " Hà Nội": [
+     " H",
+     "à",
+     " N",
+     "ộ",
+     "i"
+    ]
+   },
+   "first_sentence_vi": [
+    "M",
+    "ô",
+    " h",
+    "ình",
+    " ng",
+    "ôn",
+    " ng",
+    "ữ",
+    " đ",
+    "ọc",
+    " v",
+    "ă",
+    "n",
+    " b",
+    "ản",
+    " d",
+    "ướ",
+    "i",
+    " d",
+    "ạ",
+    "ng",
+    " token",
+    "."
+   ],
+   "first_sentence_en": [
+    "A",
+    " language",
+    " model",
+    " reads",
+    " text",
+    " as",
+    " tokens",
+    "."
+   ]
+  },
+  "Qwen3": {
+   "vocab_size": 151665,
+   "tokens": {
+    "en": 65,
+    "vi": 82,
+    "code": 56,
+    "numbers": 53
+   },
+   "vi_over_en": 1.26,
+   "showcase": {
+    "hello": [
+     "hello"
+    ],
+    " hello": [
+     " hello"
+    ],
+    " Hello": [
+     " Hello"
+    ],
+    " HELLO": [
+     " HEL",
+     "LO"
+    ],
+    " strawberry": [
+     " strawberry"
+    ],
+    " unbelievable": [
+     " unbelievable"
+    ],
+    " 1234567": [
+     " ",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    " 2026": [
+     " ",
+     "2",
+     "0",
+     "2",
+     "6"
+    ],
+    " nghiêng": [
+     " nghi",
+     "ê",
+     "ng"
+    ],
+    " Hà Nội": [
+     " Hà",
+     " Nội"
+    ]
+   },
+   "first_sentence_vi": [
+    "M",
+    "ô",
+    " hình",
+    " ngôn",
+    " ngữ",
+    " đọc",
+    " văn",
+    " bản",
+    " dưới",
+    " dạng",
+    " token",
+    "."
+   ],
+   "first_sentence_en": [
+    "A",
+    " language",
+    " model",
+    " reads",
+    " text",
+    " as",
+    " tokens",
+    "."
+   ]
+  },
+  "DeepSeek-V3": {
+   "vocab_size": 128815,
+   "tokens": {
+    "en": 64,
+    "vi": 129,
+    "code": 57,
+    "numbers": 38
+   },
+   "vi_over_en": 2.02,
+   "showcase": {
+    "hello": [
+     "hello"
+    ],
+    " hello": [
+     " hello"
+    ],
+    " Hello": [
+     " Hello"
+    ],
+    " HELLO": [
+     " HE",
+     "LL",
+     "O"
+    ],
+    " strawberry": [
+     " strawberry"
+    ],
+    " unbelievable": [
+     " unbelievable"
+    ],
+    " 1234567": [
+     " ",
+     "123",
+     "456",
+     "7"
+    ],
+    " 2026": [
+     " ",
+     "202",
+     "6"
+    ],
+    " nghiêng": [
+     " nghi",
+     "ê",
+     "ng"
+    ],
+    " Hà Nội": [
+     " H",
+     "à",
+     " N",
+     "ội"
+    ]
+   },
+   "first_sentence_vi": [
+    "M",
+    "ô",
+    " hình",
+    " ng",
+    "ôn",
+    " ng",
+    "ữ",
+    " đ",
+    "ọc",
+    " v",
+    "ă",
+    "n",
+    " b",
+    "ản",
+    " d",
+    "ướ",
+    "i",
+    " d",
+    "ạng",
+    " token",
+    "."
+   ],
+   "first_sentence_en": [
+    "A",
+    " language",
+    " model",
+    " reads",
+    " text",
+    " as",
+    " tokens",
+    "."
+   ]
+  },
+  "SmolLM2": {
+   "vocab_size": 49152,
+   "tokens": {
+    "en": 66,
+    "vi": 235,
+    "code": 63,
+    "numbers": 53
+   },
+   "vi_over_en": 3.56,
+   "showcase": {
+    "hello": [
+     "hello"
+    ],
+    " hello": [
+     " hello"
+    ],
+    " Hello": [
+     " Hello"
+    ],
+    " HELLO": [
+     " H",
+     "EL",
+     "LO"
+    ],
+    " strawberry": [
+     " strawberry"
+    ],
+    " unbelievable": [
+     " unbelie",
+     "vable"
+    ],
+    " 1234567": [
+     " ",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    " 2026": [
+     " ",
+     "2",
+     "0",
+     "2",
+     "6"
+    ],
+    " nghiêng": [
+     " n",
+     "gh",
+     "i",
+     "ê",
+     "ng"
+    ],
+    " Hà Nội": [
+     " H",
+     "à",
+     " N",
+     "<e1><bb>",
+     "<99>",
+     "i"
+    ]
+   },
+   "first_sentence_vi": [
+    "M",
+    "ô",
+    " h",
+    "ì",
+    "n",
+    "h",
+    " ng",
+    "ô",
+    "n",
+    " ng",
+    "<e1><bb>",
+    "<af>",
+    "<20><c4>",
+    "<91>",
+    "<e1><bb>",
+    "<8d>",
+    "c",
+    " v",
+    "ă",
+    "n",
+    " b",
+    "<e1><ba>",
+    "<a3>",
+    "n",
+    " d",
+    "<c6>",
+    "<b0>",
+    "<e1><bb>",
+    "<9b>",
+    "i",
+    " d",
+    "<e1><ba>",
+    "<a1>",
+    "ng",
+    " token",
+    "."
+   ],
+   "first_sentence_en": [
+    "A",
+    " language",
+    " model",
+    " reads",
+    " text",
+    " as",
+    " tokens",
+    "."
+   ]
+  }
+ },
+ "chat_template": {
+  "text": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is the capital of France?<|im_end|>\n<|im_start|>assistant\n",
+  "tokens": 26,
+  "content_tokens": 13,
+  "overhead_tokens": 13,
+  "pieces": [
+   "<|im_start|>",
+   "system",
+   "\n",
+   "You",
+   " are",
+   " a",
+   " helpful",
+   " assistant",
+   ".",
+   "<|im_end|>",
+   "\n",
+   "<|im_start|>",
+   "user",
+   "\n",
+   "What",
+   " is",
+   " the",
+   " capital",
+   " of",
+   " France",
+   "?",
+   "<|im_end|>",
+   "\n",
+   "<|im_start|>",
+   "assistant",
+   "\n"
+  ],
+  "special_ids": {
+   "<|im_start|>": [
+    151644
+   ],
+   "<|im_end|>": [
+    151645
+   ],
+   "<|endoftext|>": [
+    151643
+   ]
+  }
+ }
+}

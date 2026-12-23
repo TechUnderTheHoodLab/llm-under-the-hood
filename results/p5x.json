@@ -1,0 +1,1176 @@
+{
+ "env": {
+  "machine": "arm64",
+  "python": "3.14.6",
+  "threads": 4,
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5"
+ },
+ "facts": {
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "parameters": 596049920,
+  "layers": 28,
+  "hidden_size": 1024,
+  "attention_heads": 16,
+  "kv_heads": 8,
+  "vocab_size": 151936,
+  "max_context": 32768,
+  "file_bytes": 1192135096,
+  "stored_dtype": "torch.float32"
+ },
+ "arch": [
+  {
+   "model": "Qwen3-0.6B (2025, dense, GQA)",
+   "kind": "GQA",
+   "layers": 28,
+   "full_attention_layers": 28,
+   "kv_bytes_per_token": 114688,
+   "if_plain_mha_bytes_per_token": 229376,
+   "linear_state_bytes": 0,
+   "max_context": 32768,
+   "gib_at": {
+    "4096": 0.44,
+    "32768": 3.5,
+    "131072": 14.0,
+    "1048576": 112.0
+   }
+  },
+  {
+   "model": "Qwen3-32B (2025, dense, GQA)",
+   "kind": "GQA",
+   "layers": 64,
+   "full_attention_layers": 64,
+   "kv_bytes_per_token": 262144,
+   "if_plain_mha_bytes_per_token": 2097152,
+   "linear_state_bytes": 0,
+   "max_context": 40960,
+   "gib_at": {
+    "4096": 1.0,
+    "32768": 8.0,
+    "131072": 32.0,
+    "1048576": 256.0
+   }
+  },
+  {
+   "model": "Qwen3-30B-A3B (2025, MoE, GQA)",
+   "kind": "GQA",
+   "layers": 48,
+   "full_attention_layers": 48,
+   "kv_bytes_per_token": 98304,
+   "if_plain_mha_bytes_per_token": 786432,
+   "linear_state_bytes": 0,
+   "max_context": 32768,
+   "gib_at": {
+    "4096": 0.38,
+    "32768": 3.0,
+    "131072": 12.0,
+    "1048576": 96.0
+   },
+   "experts": 128,
+   "experts_per_token": 8,
+   "shared_experts": 0,
+   "params": {
+    "total": 30532122624,
+    "active": 3353032704,
+    "experts": 128,
+    "shared_experts": 0,
+    "experts_per_token": 8,
+    "expert_params": 4718592,
+    "expert_share_of_total": 0.95
+   }
+  },
+  {
+   "model": "DeepSeek-V3 (2024, MoE, MLA)",
+   "kind": "MLA",
+   "layers": 61,
+   "full_attention_layers": 61,
+   "kv_bytes_per_token": 70272,
+   "if_plain_mha_bytes_per_token": 4997120,
+   "linear_state_bytes": 0,
+   "max_context": 163840,
+   "gib_at": {
+    "4096": 0.27,
+    "32768": 2.14,
+    "131072": 8.58,
+    "1048576": 68.62
+   },
+   "experts": 256,
+   "experts_per_token": 8,
+   "shared_experts": 1,
+   "params": {
+    "total": 671026419200,
+    "active": 37552297472,
+    "experts": 256,
+    "shared_experts": 1,
+    "experts_per_token": 8,
+    "expert_params": 44040192,
+    "expert_share_of_total": 0.974
+   }
+  },
+  {
+   "model": "Qwen3-Next-80B-A3B (2025, MoE, hybrid)",
+   "kind": "hybrid 12/48 full + GQA",
+   "layers": 48,
+   "full_attention_layers": 12,
+   "kv_bytes_per_token": 24576,
+   "if_plain_mha_bytes_per_token": 196608,
+   "linear_state_bytes": 75497472,
+   "max_context": 262144,
+   "gib_at": {
+    "4096": 0.16,
+    "32768": 0.82,
+    "131072": 3.07,
+    "1048576": 24.07
+   },
+   "experts": 512,
+   "experts_per_token": 10,
+   "shared_experts": 1
+  },
+  {
+   "model": "Qwen4-35B-A3B (Dec 2026, MoE, hybrid)",
+   "kind": "hybrid 10/40 full + GQA",
+   "layers": 40,
+   "full_attention_layers": 10,
+   "kv_bytes_per_token": 20480,
+   "if_plain_mha_bytes_per_token": 163840,
+   "linear_state_bytes": 62914560,
+   "max_context": 1048576,
+   "gib_at": {
+    "4096": 0.14,
+    "32768": 0.68,
+    "131072": 2.56,
+    "1048576": 20.06
+   },
+   "experts": 256,
+   "experts_per_token": 8,
+   "shared_experts": 1
+  }
+ ],
+ "kv_knob": [
+  {
+   "kv_heads": 16,
+   "name": "MHA",
+   "is_real": false,
+   "bytes_per_token": 229376,
+   "gib_at": {
+    "4096": 0.875,
+    "32768": 7.0,
+    "131072": 28.0,
+    "1048576": 224.0
+   }
+  },
+  {
+   "kv_heads": 8,
+   "name": "GQA",
+   "is_real": true,
+   "bytes_per_token": 114688,
+   "gib_at": {
+    "4096": 0.438,
+    "32768": 3.5,
+    "131072": 14.0,
+    "1048576": 112.0
+   }
+  },
+  {
+   "kv_heads": 2,
+   "name": "GQA",
+   "is_real": false,
+   "bytes_per_token": 28672,
+   "gib_at": {
+    "4096": 0.109,
+    "32768": 0.875,
+    "131072": 3.5,
+    "1048576": 28.0
+   }
+  },
+  {
+   "kv_heads": 1,
+   "name": "MQA",
+   "is_real": false,
+   "bytes_per_token": 14336,
+   "gib_at": {
+    "4096": 0.055,
+    "32768": 0.438,
+    "131072": 1.75,
+    "1048576": 14.0
+   }
+  }
+ ],
+ "sparsity": {
+  "tokens": 452,
+  "queries": 226,
+  "mean_keys_seen": 339.0,
+  "topk_share": {
+   "16": 0.8571,
+   "32": 0.9069,
+   "64": 0.9485
+  },
+  "topk_share_by_layer": {
+   "16": [
+    0.773,
+    0.684,
+    0.697,
+    0.828,
+    0.922,
+    0.934,
+    0.885,
+    0.875,
+    0.863,
+    0.847,
+    0.881,
+    0.868,
+    0.803,
+    0.821,
+    0.87,
+    0.826,
+    0.853,
+    0.806,
+    0.84,
+    0.864,
+    0.904,
+    0.896,
+    0.862,
+    0.938,
+    0.941,
+    0.9,
+    0.855,
+    0.962
+   ],
+   "32": [
+    0.855,
+    0.786,
+    0.801,
+    0.871,
+    0.953,
+    0.959,
+    0.929,
+    0.913,
+    0.911,
+    0.897,
+    0.93,
+    0.92,
+    0.877,
+    0.892,
+    0.925,
+    0.887,
+    0.911,
+    0.877,
+    0.893,
+    0.904,
+    0.941,
+    0.932,
+    0.902,
+    0.959,
+    0.963,
+    0.935,
+    0.896,
+    0.975
+   ],
+   "64": [
+    0.926,
+    0.88,
+    0.895,
+    0.917,
+    0.975,
+    0.977,
+    0.963,
+    0.946,
+    0.951,
+    0.941,
+    0.963,
+    0.959,
+    0.935,
+    0.945,
+    0.963,
+    0.937,
+    0.955,
+    0.933,
+    0.938,
+    0.942,
+    0.969,
+    0.962,
+    0.941,
+    0.977,
+    0.981,
+    0.964,
+    0.937,
+    0.986
+   ]
+  },
+  "sink_plus_window": {
+   "window": 64,
+   "share": 0.8559
+  },
+  "worst_head_top64": 0.6057
+ },
+ "moe_timing": {
+  "hidden": 1024,
+  "expert_width": 768,
+  "experts": 8,
+  "k": 2,
+  "params_dense_wide": 18874368,
+  "params_moe_total": 18882560,
+  "params_moe_active": 4726784,
+  "dense_wide_ms": 1.0741,
+  "moe_ms": 0.2317,
+  "dense_narrow_ms": 0.2012
+ },
+ "routing": {
+  "tokens": 452,
+  "load_share": [
+   0.086,
+   0.0,
+   0.259,
+   0.153,
+   0.066,
+   0.037,
+   0.335,
+   0.064
+  ],
+  "even_share": 0.125,
+  "sample": [
+   {
+    "token": "Every",
+    "experts": [
+     6,
+     2
+    ],
+    "weights": [
+     0.805,
+     0.195
+    ]
+   },
+   {
+    "token": " morning",
+    "experts": [
+     6,
+     2
+    ],
+    "weights": [
+     0.604,
+     0.396
+    ]
+   },
+   {
+    "token": " a",
+    "experts": [
+     6,
+     4
+    ],
+    "weights": [
+     0.818,
+     0.182
+    ]
+   },
+   {
+    "token": " city",
+    "experts": [
+     2,
+     6
+    ],
+    "weights": [
+     0.782,
+     0.218
+    ]
+   },
+   {
+    "token": " wakes",
+    "experts": [
+     6,
+     5
+    ],
+    "weights": [
+     0.788,
+     0.212
+    ]
+   },
+   {
+    "token": " up",
+    "experts": [
+     6,
+     4
+    ],
+    "weights": [
+     0.596,
+     0.404
+    ]
+   },
+   {
+    "token": " and",
+    "experts": [
+     6,
+     0
+    ],
+    "weights": [
+     0.643,
+     0.357
+    ]
+   },
+   {
+    "token": " opens",
+    "experts": [
+     2,
+     5
+    ],
+    "weights": [
+     0.637,
+     0.363
+    ]
+   }
+  ]
+ },
+ "decode_step": [
+  {
+   "context": 1024,
+   "softmax_ms": 0.1904,
+   "delta_ms": 0.1432,
+   "kv_mib": 8.0,
+   "state_mib": 1.0
+  },
+  {
+   "context": 4096,
+   "softmax_ms": 0.9988,
+   "delta_ms": 0.1403,
+   "kv_mib": 32.0,
+   "state_mib": 1.0
+  },
+  {
+   "context": 16384,
+   "softmax_ms": 3.889,
+   "delta_ms": 0.1508,
+   "kv_mib": 128.0,
+   "state_mib": 1.0
+  },
+  {
+   "context": 65536,
+   "softmax_ms": 15.3364,
+   "delta_ms": 0.1525,
+   "kv_mib": 512.0,
+   "state_mib": 1.0
+  }
+ ],
+ "flash": {
+  "tokens": 1024,
+  "head_dim": 64,
+  "tile": 128,
+  "max_diff": 8.326672684688674e-16,
+  "walk": {
+   "steps": [
+    {
+     "tile": [
+      2.0,
+      1.0,
+      0.5
+     ],
+     "max": 2.0,
+     "rescale_old": 0.0,
+     "sum": 1.5910096013198722
+    },
+    {
+     "tile": [
+      4.0,
+      3.0,
+      1.5
+     ],
+     "max": 4.0,
+     "rescale_old": 0.1353352832366127,
+     "sum": 1.6652841748221363
+    }
+   ],
+   "probs": [
+    0.08126858183292797,
+    0.029897040469493166,
+    0.01813347167941699,
+    0.600498110244041,
+    0.22091090922108497,
+    0.04929188655303593
+   ],
+   "max_diff": 0.0
+  },
+  "memory": [
+   {
+    "tokens": 4096,
+    "scores_mib_per_head": 32.0,
+    "scores_gib_all_heads": 1.0,
+    "tile_kib": 64.0
+   },
+   {
+    "tokens": 32768,
+    "scores_mib_per_head": 2048.0,
+    "scores_gib_all_heads": 64.0,
+    "tile_kib": 64.0
+   },
+   {
+    "tokens": 131072,
+    "scores_mib_per_head": 32768.0,
+    "scores_gib_all_heads": 1024.0,
+    "tile_kib": 64.0
+   }
+  ]
+ },
+ "attention_timing": [
+  {
+   "tokens": 1024,
+   "naive_ms": 17.3,
+   "fused_ms": 5.7,
+   "scores_mib": 64.0,
+   "max_diff": 7.450580596923828e-07
+  },
+  {
+   "tokens": 2048,
+   "naive_ms": 65.8,
+   "fused_ms": 17.0,
+   "scores_mib": 256.0,
+   "max_diff": 5.960464477539062e-07
+  },
+  {
+   "tokens": 4096,
+   "naive_ms": 250.4,
+   "fused_ms": 60.4,
+   "scores_mib": 1024.0,
+   "max_diff": 6.705522537231445e-07
+  }
+ ],
+ "quant_matrix": {
+  "tensor": "model.layers.14.mlp.down_proj.weight",
+  "shape": [
+   1024,
+   3072
+  ],
+  "bf16_mib": 6.0,
+  "std": 0.02385,
+  "max_abs": 0.3555,
+  "max_over_std": 14.9,
+  "share_over_6_std": 7.3e-05,
+  "formats": [
+   {
+    "format": "int8 per-tensor",
+    "bits_per_weight": 8.0,
+    "mib": 3.0,
+    "rel_rmse": 0.033882516651934994,
+    "max_abs": 0.0013980865478515625
+   },
+   {
+    "format": "Q8_0 (8-bit, block 32)",
+    "bits_per_weight": 8.5,
+    "mib": 3.19,
+    "rel_rmse": 0.0057225120066711,
+    "max_abs": 0.001373291015625
+   },
+   {
+    "format": "int4 per-tensor",
+    "bits_per_weight": 4.0,
+    "mib": 1.5,
+    "rel_rmse": 0.5880980505513614,
+    "max_abs": 0.025390625
+   },
+   {
+    "format": "int4 per-row",
+    "bits_per_weight": 4.005,
+    "mib": 1.5,
+    "rel_rmse": 0.20119539135322853,
+    "max_abs": 0.025390625
+   },
+   {
+    "format": "int4 group 128 (asym)",
+    "bits_per_weight": 4.25,
+    "mib": 1.59,
+    "rel_rmse": 0.10824787539004765,
+    "max_abs": 0.022125244140625
+   },
+   {
+    "format": "Q4_0 (4-bit, block 32)",
+    "bits_per_weight": 4.5,
+    "mib": 1.69,
+    "rel_rmse": 0.10374415639906567,
+    "max_abs": 0.0234375
+   },
+   {
+    "format": "Q4_1 (4-bit, block 32, asym)",
+    "bits_per_weight": 5.0,
+    "mib": 1.88,
+    "rel_rmse": 0.08157340250990795,
+    "max_abs": 0.01800537109375
+   },
+   {
+    "format": "Q3 (3-bit, block 32)",
+    "bits_per_weight": 3.5,
+    "mib": 1.31,
+    "rel_rmse": 0.24167607192395033,
+    "max_abs": 0.05645751953125
+   },
+   {
+    "format": "Q2 (2-bit, block 32, asym)",
+    "bits_per_weight": 3.0,
+    "mib": 1.12,
+    "rel_rmse": 0.40993409647535234,
+    "max_abs": 0.0858154296875
+   }
+  ],
+  "ordinary_block": {
+   "format": "Q4_0 (4-bit, block 32)",
+   "weights": [
+    0.00094,
+    0.00909,
+    0.00178,
+    -0.01257,
+    -0.00674,
+    -0.00334,
+    0.01251,
+    -0.004,
+    -0.00354,
+    0.00806,
+    -0.01385,
+    -0.00671,
+    0.01685,
+    0.00983,
+    0.01306,
+    -7e-05,
+    -0.00394,
+    -0.01575,
+    0.01288,
+    -0.00745,
+    -0.01843,
+    0.00885,
+    0.00179,
+    0.01306,
+    -0.03516,
+    -0.02087,
+    0.01917,
+    0.00604,
+    -0.01556,
+    0.0001,
+    -0.01257,
+    -0.00598
+   ],
+   "scale": 0.005023956298828125,
+   "min": 0.0,
+   "ints": [
+    0,
+    2,
+    0,
+    -3,
+    -1,
+    -1,
+    2,
+    -1,
+    -1,
+    2,
+    -3,
+    -1,
+    3,
+    2,
+    3,
+    0,
+    -1,
+    -3,
+    3,
+    -1,
+    -4,
+    2,
+    0,
+    3,
+    -7,
+    -4,
+    4,
+    1,
+    -3,
+    0,
+    -3,
+    -1
+   ],
+   "rebuilt": [
+    0.0,
+    0.01005,
+    0.0,
+    -0.01507,
+    -0.00502,
+    -0.00502,
+    0.01005,
+    -0.00502,
+    -0.00502,
+    0.01005,
+    -0.01507,
+    -0.00502,
+    0.01507,
+    0.01005,
+    0.01507,
+    0.0,
+    -0.00502,
+    -0.01507,
+    0.01507,
+    -0.00502,
+    -0.0201,
+    0.01005,
+    0.0,
+    0.01507,
+    -0.03517,
+    -0.0201,
+    0.0201,
+    0.00502,
+    -0.01507,
+    0.0,
+    -0.01507,
+    -0.00502
+   ],
+   "errors": [
+    -0.00094,
+    0.00095,
+    -0.00178,
+    -0.0025,
+    0.00172,
+    -0.00168,
+    -0.00246,
+    -0.00103,
+    -0.00148,
+    0.00199,
+    -0.00122,
+    0.00169,
+    -0.00177,
+    0.00022,
+    0.00201,
+    7e-05,
+    -0.00109,
+    0.00068,
+    0.00219,
+    0.00242,
+    -0.00166,
+    0.0012,
+    -0.00179,
+    0.00201,
+    -1e-05,
+    0.00078,
+    0.00093,
+    -0.00102,
+    0.00049,
+    -0.0001,
+    -0.0025,
+    0.00096
+   ],
+   "bytes_before": 64,
+   "bytes_after": 18.0
+  },
+  "outlier_block": {
+   "row": 35,
+   "start": 128,
+   "q4": {
+    "format": "Q4_0 (4-bit, block 32)",
+    "weights": [
+     0.02234,
+     -0.13379,
+     0.03784,
+     -0.03394,
+     0.06543,
+     0.00671,
+     0.04883,
+     0.13281,
+     -0.00705,
+     -0.06689,
+     -0.00238,
+     0.0036,
+     0.00867,
+     0.09033,
+     -0.00137,
+     -0.04297,
+     -0.08691,
+     0.02258,
+     -0.04688,
+     0.06836,
+     -0.02026,
+     0.02051,
+     0.35547,
+     -0.02808,
+     0.12988,
+     -0.06738,
+     0.06201,
+     -0.03113,
+     0.02197,
+     -0.01685,
+     -0.10498,
+     -0.11182
+    ],
+    "scale": 0.05078125,
+    "min": 0.0,
+    "ints": [
+     0,
+     -3,
+     1,
+     -1,
+     1,
+     0,
+     1,
+     3,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     -1,
+     -2,
+     0,
+     -1,
+     1,
+     0,
+     0,
+     7,
+     -1,
+     3,
+     -1,
+     1,
+     -1,
+     0,
+     0,
+     -2,
+     -2
+    ],
+    "rebuilt": [
+     0.0,
+     -0.15234,
+     0.05078,
+     -0.05078,
+     0.05078,
+     0.0,
+     0.05078,
+     0.15234,
+     0.0,
+     -0.05078,
+     0.0,
+     0.0,
+     0.0,
+     0.10156,
+     0.0,
+     -0.05078,
+     -0.10156,
+     0.0,
+     -0.05078,
+     0.05078,
+     0.0,
+     0.0,
+     0.35547,
+     -0.05078,
+     0.15234,
+     -0.05078,
+     0.05078,
+     -0.05078,
+     0.0,
+     0.0,
+     -0.10156,
+     -0.10156
+    ],
+    "errors": [
+     -0.02234,
+     -0.01855,
+     0.01294,
+     -0.01685,
+     -0.01465,
+     -0.00671,
+     0.00195,
+     0.01953,
+     0.00705,
+     0.01611,
+     0.00238,
+     -0.0036,
+     -0.00867,
+     0.01123,
+     0.00137,
+     -0.00781,
+     -0.01465,
+     -0.02258,
+     -0.00391,
+     -0.01758,
+     0.02026,
+     -0.02051,
+     0.0,
+     -0.02271,
+     0.02246,
+     0.0166,
+     -0.01123,
+     -0.01965,
+     -0.02197,
+     0.01685,
+     0.00342,
+     0.01025
+    ],
+    "bytes_before": 64,
+    "bytes_after": 18.0
+   }
+  }
+ },
+ "awq": {
+  "layer": 14,
+  "format": "int4 group 128",
+  "tokens": 452,
+  "channel_act_max_over_median": 7.4,
+  "errors": [
+   {
+    "alpha": 0.0,
+    "output_rel_error": 0.1173
+   },
+   {
+    "alpha": 0.25,
+    "output_rel_error": 0.10729
+   },
+   {
+    "alpha": 0.5,
+    "output_rel_error": 0.10731
+   },
+   {
+    "alpha": 0.75,
+    "output_rel_error": 0.11531
+   },
+   {
+    "alpha": 1.0,
+    "output_rel_error": 0.13291
+   }
+  ],
+  "best": {
+   "alpha": 0.25,
+   "output_rel_error": 0.10729
+  },
+  "gain": 1.093
+ },
+ "quant_model": [
+  {
+   "format": "float32 (reference)",
+   "bits_per_weight": 32.0,
+   "perplexity": 14.877,
+   "answer": " Paris. The capital of Germany is Berlin. The",
+   "linear_mib": 1680.0,
+   "vs_float32": 0.0
+  },
+  {
+   "format": "bfloat16",
+   "bits_per_weight": 16.0,
+   "perplexity": 14.877,
+   "answer": " Paris. The capital of Germany is Berlin. The",
+   "linear_mib": 840.0,
+   "vs_float32": 0.0
+  },
+  {
+   "format": "int8 per-tensor",
+   "bits_per_weight": 8.0,
+   "perplexity": 16.728,
+   "answer": " Paris, and the capital of Germany is Berlin.",
+   "linear_mib": 420.0,
+   "vs_float32": 0.1244
+  },
+  {
+   "format": "Q8_0 (8-bit, block 32)",
+   "bits_per_weight": 8.5,
+   "perplexity": 15.081,
+   "answer": " Paris. The capital of Germany is Berlin. The",
+   "linear_mib": 446.2,
+   "vs_float32": 0.0137
+  },
+  {
+   "format": "int4 per-row",
+   "bits_per_weight": 4.016,
+   "perplexity": 35.911,
+   "answer": " the capital of France is the capital of France is",
+   "linear_mib": 210.8,
+   "vs_float32": 1.4139
+  },
+  {
+   "format": "int4 group 128 (asym)",
+   "bits_per_weight": 4.25,
+   "perplexity": 18.557,
+   "answer": " Paris. Which of the following statements about Paris is",
+   "linear_mib": 223.1,
+   "vs_float32": 0.2474
+  },
+  {
+   "format": "Q4_0 (4-bit, block 32)",
+   "bits_per_weight": 4.5,
+   "perplexity": 18.279,
+   "answer": " Paris. The capital of Italy is Rome. The",
+   "linear_mib": 236.2,
+   "vs_float32": 0.2287
+  },
+  {
+   "format": "Q4_1 (4-bit, block 32, asym)",
+   "bits_per_weight": 5.0,
+   "perplexity": 16.815,
+   "answer": " Paris. The capital of the United States is Washington",
+   "linear_mib": 262.5,
+   "vs_float32": 0.1303
+  },
+  {
+   "format": "Q3 (3-bit, block 32)",
+   "bits_per_weight": 3.5,
+   "perplexity": 73.713,
+   "answer": " the most famous in the world. It is the",
+   "linear_mib": 183.8,
+   "vs_float32": 3.9548
+  },
+  {
+   "format": "Q2 (2-bit, block 32, asym)",
+   "bits_per_weight": 3.0,
+   "perplexity": 128190656.0,
+   "answer": " specific@examplebestetemellercommonbandamongé",
+   "linear_mib": 157.5,
+   "vs_float32": 8616699.6789
+  }
+ ],
+ "memory": {
+  "qwen3_0.6b": [
+   {
+    "format": "float32",
+    "bits_per_weight": 32,
+    "weights_gib": 2.22,
+    "total_gib_at": {
+     "4096": 2.66,
+     "32768": 5.72
+    }
+   },
+   {
+    "format": "bfloat16",
+    "bits_per_weight": 16,
+    "weights_gib": 1.11,
+    "total_gib_at": {
+     "4096": 1.55,
+     "32768": 4.61
+    }
+   },
+   {
+    "format": "Q8_0",
+    "bits_per_weight": 8.5,
+    "weights_gib": 0.59,
+    "total_gib_at": {
+     "4096": 1.03,
+     "32768": 4.09
+    }
+   },
+   {
+    "format": "Q4_K_M (≈4.9)",
+    "bits_per_weight": 4.9,
+    "weights_gib": 0.34,
+    "total_gib_at": {
+     "4096": 0.78,
+     "32768": 3.84
+    }
+   },
+   {
+    "format": "Q4_0",
+    "bits_per_weight": 4.5,
+    "weights_gib": 0.31,
+    "total_gib_at": {
+     "4096": 0.75,
+     "32768": 3.81
+    }
+   }
+  ],
+  "qwen3_32b": [
+   {
+    "format": "float32",
+    "bits_per_weight": 32,
+    "weights_gib": 122.19,
+    "total_gib_at": {
+     "4096": 123.19,
+     "32768": 130.19
+    }
+   },
+   {
+    "format": "bfloat16",
+    "bits_per_weight": 16,
+    "weights_gib": 61.09,
+    "total_gib_at": {
+     "4096": 62.09,
+     "32768": 69.09
+    }
+   },
+   {
+    "format": "Q8_0",
+    "bits_per_weight": 8.5,
+    "weights_gib": 32.46,
+    "total_gib_at": {
+     "4096": 33.46,
+     "32768": 40.46
+    }
+   },
+   {
+    "format": "Q4_K_M (≈4.9)",
+    "bits_per_weight": 4.9,
+    "weights_gib": 18.71,
+    "total_gib_at": {
+     "4096": 19.71,
+     "32768": 26.71
+    }
+   },
+   {
+    "format": "Q4_0",
+    "bits_per_weight": 4.5,
+    "weights_gib": 17.18,
+    "total_gib_at": {
+     "4096": 18.18,
+     "32768": 25.18
+    }
+   }
+  ],
+  "decode_ceiling_tok_s": {
+   "float32": {
+    "gb": 2.38,
+    "ceiling_tok_s": 30.7
+   },
+   "bfloat16": {
+    "gb": 1.19,
+    "ceiling_tok_s": 61.5
+   },
+   "int4": {
+    "gb": 0.3,
+    "ceiling_tok_s": 246.0
+   }
+  }
+ },
+ "ollama": {
+  "version": "0.32.0",
+  "processor": "CPU only (num_gpu 0)",
+  "rows": [
+   {
+    "tag": "qwen3:0.6b-fp16",
+    "quant": "F16",
+    "file_mb": 1509.4,
+    "params": 751632384,
+    "bits_per_weight": 16.06,
+    "decode_tok_s": 55.6,
+    "decode_after_long_prompt_tok_s": 49.1,
+    "prefill_tok_s": 422.7,
+    "prefill_tokens": 456,
+    "loaded_mb": 2005.2,
+    "context": 4096,
+    "answer": " Paris. The capital of Italy is Rome. The capital of"
+   },
+   {
+    "tag": "qwen3:0.6b-q8_0",
+    "quant": "Q8_0",
+    "file_mb": 832.3,
+    "params": 751632384,
+    "bits_per_weight": 8.86,
+    "decode_tok_s": 97.5,
+    "decode_after_long_prompt_tok_s": 79.6,
+    "prefill_tok_s": 313.2,
+    "prefill_tokens": 456,
+    "loaded_mb": 1328.2,
+    "context": 4096,
+    "answer": " Paris. The capital of Italy is Rome. The capital of"
+   },
+   {
+    "tag": "qwen3:0.6b-q4_K_M",
+    "quant": "Q4_K_M",
+    "file_mb": 522.7,
+    "params": 751632384,
+    "bits_per_weight": 5.56,
+    "decode_tok_s": 123.1,
+    "decode_after_long_prompt_tok_s": 92.3,
+    "prefill_tok_s": 293.0,
+    "prefill_tokens": 456,
+    "loaded_mb": 1018.5,
+    "context": 4096,
+    "answer": " Paris, and the capital of the United States is Washington,"
+   }
+  ],
+  "parameters": "repeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.6\ntop_k                          20\ntop_p                          0.95"
+ }
+}

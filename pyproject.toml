@@ -1,0 +1,73 @@
+[project]
+name = "llm-lab"
+version = "0.1.0"
+description = "Measured LLM experiments: next-token prediction, tokenizers, transformer internals, inference, quantisation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["llm", "transformer", "tokenizer", "bpe", "kv-cache", "quantization", "qwen"]
+classifiers = [
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+authors = [
+    { name = "Tech Under the Hood", email = "196398543+techunderthehood-dev@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "huggingface-hub>=2.8.0",
+    "numpy>=2.5.5",
+    "tiktoken>=0.14.0",
+    "tokenizers>=0.23.3,<0.24",  # transformers 5.27 needs 0.23.x; 1.0 is newer but incompatible
+]
+
+[project.optional-dependencies]
+# The real model (Qwen3-0.6B-Base, ~1.2 GB download) runs on CPU through PyTorch. Install with `uv sync --extra model`.
+model = [
+    "peft>=0.22.0",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
+
+[project.scripts]
+llm-lab = "llm_lab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[project.urls]
+Repository = "https://github.com/TechUnderTheHoodLab/llm-under-the-hood"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # ×, –, ⏎ and other non-ASCII characters are intended
+    "D105", "D107",                # magic methods and __init__ are documented on the class
+    "D203", "D213",                # one docstring style: no blank line before class docstring, summary on first line
+    "D401",                        # summaries may start with "The", "One", ...
+    "B905",                        # zip() without strict= is fine for equal-length lists built here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"src/llm_lab/texts.py" = ["E501"]  # sample texts are data: one sentence per line
+
+[tool.ruff.lint.isort]
+known-first-party = ["llm_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["model: needs the real model or tokenizer downloads (slow, skipped unless LLM_LAB_MODELS=1)"]

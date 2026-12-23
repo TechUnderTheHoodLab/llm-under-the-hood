@@ -1,0 +1,875 @@
+{
+ "env": {
+  "machine": "arm64",
+  "python": "3.14.6",
+  "threads": 4,
+  "torch": "2.16.0",
+  "transformers": "5.27.1"
+ },
+ "facts": {
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "parameters": 596049920,
+  "layers": 28,
+  "hidden_size": 1024,
+  "attention_heads": 16,
+  "kv_heads": 8,
+  "vocab_size": 151936,
+  "max_context": 32768,
+  "file_bytes": 1192135096,
+  "stored_dtype": "torch.float32"
+ },
+ "fact": {
+  "prompt": "The capital of France is",
+  "prompt_tokens": [
+   "The",
+   " capital",
+   " of",
+   " France",
+   " is"
+  ],
+  "vocab": 151936,
+  "top": [
+   {
+    "token": " Paris",
+    "id": 12095,
+    "logit": 21.039,
+    "prob": 0.34575
+   },
+   {
+    "token": " ____",
+    "id": 30743,
+    "logit": 19.892,
+    "prob": 0.10977
+   },
+   {
+    "token": " __",
+    "id": 1304,
+    "logit": 19.47,
+    "prob": 0.07195
+   },
+   {
+    "token": " ______",
+    "id": 32671,
+    "logit": 19.314,
+    "prob": 0.06155
+   },
+   {
+    "token": " _____",
+    "id": 65892,
+    "logit": 18.875,
+    "prob": 0.03969
+   },
+   {
+    "token": "____",
+    "id": 2130,
+    "logit": 18.722,
+    "prob": 0.03408
+   },
+   {
+    "token": " called",
+    "id": 2598,
+    "logit": 18.265,
+    "prob": 0.02156
+   },
+   {
+    "token": " located",
+    "id": 7407,
+    "logit": 17.834,
+    "prob": 0.01402
+   },
+   {
+    "token": ":\n",
+    "id": 510,
+    "logit": 17.71,
+    "prob": 0.01238
+   },
+   {
+    "token": " Lyon",
+    "id": 55201,
+    "logit": 17.682,
+    "prob": 0.01204
+   }
+  ],
+  "top_k_mass": 0.72279,
+  "tokens_for_90": 67,
+  "entropy_bits": 4.844,
+  "logit_range": [
+   -12.2,
+   21.04
+  ]
+ },
+ "softmax_walk": {
+  "logits": [
+   21.039,
+   19.892,
+   19.47,
+   19.314,
+   18.875
+  ],
+  "exp_shifted": [
+   1.0,
+   0.3176,
+   0.2083,
+   0.1782,
+   0.1149
+  ],
+  "probs": [
+   0.5498,
+   0.1746,
+   0.1145,
+   0.098,
+   0.0632
+  ]
+ },
+ "loop": {
+  "steps": [
+   {
+    "text_so_far": "The capital of France is",
+    "top": [
+     [
+      " Paris",
+      0.3458
+     ],
+     [
+      " ____",
+      0.1098
+     ],
+     [
+      " __",
+      0.072
+     ]
+    ],
+    "chosen": " Paris"
+   },
+   {
+    "text_so_far": "The capital of France is Paris",
+    "top": [
+     [
+      ".",
+      0.4291
+     ],
+     [
+      ",",
+      0.3749
+     ],
+     [
+      " and",
+      0.0678
+     ]
+    ],
+    "chosen": "."
+   },
+   {
+    "text_so_far": "The capital of France is Paris.",
+    "top": [
+     [
+      " The",
+      0.1417
+     ],
+     [
+      " It",
+      0.0956
+     ],
+     [
+      " Which",
+      0.0871
+     ]
+    ],
+    "chosen": " The"
+   },
+   {
+    "text_so_far": "The capital of France is Paris. The",
+    "top": [
+     [
+      " capital",
+      0.608
+     ],
+     [
+      " largest",
+      0.0341
+     ],
+     [
+      " French",
+      0.019
+     ]
+    ],
+    "chosen": " capital"
+   },
+   {
+    "text_so_far": "The capital of France is Paris. The capital",
+    "top": [
+     [
+      " of",
+      0.9657
+     ],
+     [
+      " city",
+      0.017
+     ],
+     [
+      " is",
+      0.0097
+     ]
+    ],
+    "chosen": " of"
+   },
+   {
+    "text_so_far": "The capital of France is Paris. The capital of",
+    "top": [
+     [
+      " Germany",
+      0.1429
+     ],
+     [
+      " Spain",
+      0.1397
+     ],
+     [
+      " Italy",
+      0.1165
+     ]
+    ],
+    "chosen": " Germany"
+   },
+   {
+    "text_so_far": "The capital of France is Paris. The capital of Germany",
+    "top": [
+     [
+      " is",
+      0.9882
+     ],
+     [
+      ",",
+      0.0037
+     ],
+     [
+      " and",
+      0.0008
+     ]
+    ],
+    "chosen": " is"
+   },
+   {
+    "text_so_far": "The capital of France is Paris. The capital of Germany is",
+    "top": [
+     [
+      " Berlin",
+      0.6181
+     ],
+     [
+      " Hamburg",
+      0.059
+     ],
+     [
+      " ______",
+      0.0423
+     ]
+    ],
+    "chosen": " Berlin"
+   }
+  ],
+  "final": "The capital of France is Paris. The capital of Germany is Berlin",
+  "step_ms": [
+   77.3,
+   78.2,
+   78.5,
+   70.2,
+   70.1,
+   70.3,
+   72.3,
+   72.6
+  ],
+  "step_ms_median": 72.6
+ },
+ "recall": {
+  "prompt": "The first person to walk on the Moon was",
+  "prompt_tokens": [
+   "The",
+   " first",
+   " person",
+   " to",
+   " walk",
+   " on",
+   " the",
+   " Moon",
+   " was"
+  ],
+  "vocab": 151936,
+  "top": [
+   {
+    "token": " Neil",
+    "id": 33121,
+    "logit": 18.412,
+    "prob": 0.10456
+   },
+   {
+    "token": ":\n",
+    "id": 510,
+    "logit": 18.234,
+    "prob": 0.08744
+   },
+   {
+    "token": " ______",
+    "id": 32671,
+    "logit": 17.682,
+    "prob": 0.05036
+   },
+   {
+    "token": " ____",
+    "id": 30743,
+    "logit": 17.488,
+    "prob": 0.0415
+   },
+   {
+    "token": "\n",
+    "id": 198,
+    "logit": 17.412,
+    "prob": 0.03843
+   }
+  ],
+  "top_k_mass": 0.3223,
+  "tokens_for_90": 162,
+  "entropy_bits": 6.445,
+  "logit_range": [
+   -15.27,
+   18.41
+  ]
+ },
+ "fiction": {
+  "prompt": "The capital of the country of Zorbania is",
+  "prompt_tokens": [
+   "The",
+   " capital",
+   " of",
+   " the",
+   " country",
+   " of",
+   " Z",
+   "or",
+   "ban",
+   "ia",
+   " is"
+  ],
+  "vocab": 151936,
+  "top": [
+   {
+    "token": " a",
+    "id": 264,
+    "logit": 21.706,
+    "prob": 0.15174
+   },
+   {
+    "token": " located",
+    "id": 7407,
+    "logit": 21.644,
+    "prob": 0.14265
+   },
+   {
+    "token": " the",
+    "id": 279,
+    "logit": 21.288,
+    "prob": 0.0999
+   },
+   {
+    "token": " ",
+    "id": 220,
+    "logit": 20.765,
+    "prob": 0.05922
+   },
+   {
+    "token": " called",
+    "id": 2598,
+    "logit": 20.311,
+    "prob": 0.03759
+   }
+  ],
+  "top_k_mass": 0.49111,
+  "tokens_for_90": 709,
+  "entropy_bits": 6.629,
+  "logit_range": [
+   -7.89,
+   21.71
+  ]
+ },
+ "open": {
+  "prompt": "My favourite thing to do on a rainy day is",
+  "prompt_tokens": [
+   "My",
+   " favourite",
+   " thing",
+   " to",
+   " do",
+   " on",
+   " a",
+   " rainy",
+   " day",
+   " is"
+  ],
+  "vocab": 151936,
+  "top": [
+   {
+    "token": " to",
+    "id": 311,
+    "logit": 22.609,
+    "prob": 0.49701
+   },
+   {
+    "token": " sit",
+    "id": 2444,
+    "logit": 20.416,
+    "prob": 0.05544
+   },
+   {
+    "token": " go",
+    "id": 728,
+    "logit": 20.247,
+    "prob": 0.04684
+   },
+   {
+    "token": " take",
+    "id": 1896,
+    "logit": 19.635,
+    "prob": 0.02539
+   },
+   {
+    "token": " walk",
+    "id": 4227,
+    "logit": 19.347,
+    "prob": 0.01903
+   },
+   {
+    "token": " watch",
+    "id": 3736,
+    "logit": 18.752,
+    "prob": 0.0105
+   },
+   {
+    "token": " just",
+    "id": 1101,
+    "logit": 18.708,
+    "prob": 0.01005
+   },
+   {
+    "token": " spend",
+    "id": 8329,
+    "logit": 18.58,
+    "prob": 0.00884
+   },
+   {
+    "token": " a",
+    "id": 264,
+    "logit": 18.547,
+    "prob": 0.00855
+   },
+   {
+    "token": " hang",
+    "id": 14678,
+    "logit": 18.517,
+    "prob": 0.0083
+   }
+  ],
+  "top_k_mass": 0.68993,
+  "tokens_for_90": 165,
+  "entropy_bits": 4.805,
+  "logit_range": [
+   -11.45,
+   22.61
+  ]
+ },
+ "recall_loop": {
+  "steps": [
+   {
+    "text_so_far": "The first person to walk on the Moon was",
+    "top": [
+     [
+      " Neil",
+      0.1046
+     ],
+     [
+      ":\n",
+      0.0874
+     ],
+     [
+      " ______",
+      0.0504
+     ]
+    ],
+    "chosen": " Neil"
+   },
+   {
+    "text_so_far": "The first person to walk on the Moon was Neil",
+    "top": [
+     [
+      " Armstrong",
+      0.9827
+     ],
+     [
+      " A",
+      0.0081
+     ],
+     [
+      "a",
+      0.0018
+     ]
+    ],
+    "chosen": " Armstrong"
+   },
+   {
+    "text_so_far": "The first person to walk on the Moon was Neil Armstrong",
+    "top": [
+     [
+      ".",
+      0.3406
+     ],
+     [
+      ",",
+      0.2933
+     ],
+     [
+      ".\n",
+      0.1115
+     ]
+    ],
+    "chosen": "."
+   },
+   {
+    "text_so_far": "The first person to walk on the Moon was Neil Armstrong.",
+    "top": [
+     [
+      " The",
+      0.1209
+     ],
+     [
+      " He",
+      0.0942
+     ],
+     [
+      " ",
+      0.0686
+     ]
+    ],
+    "chosen": " The"
+   }
+  ],
+  "final": "The first person to walk on the Moon was Neil Armstrong. The",
+  "step_ms": [
+   71.2,
+   71.1,
+   72.3,
+   72.1
+  ],
+  "step_ms_median": 72.1
+ },
+ "fiction_loop": {
+  "steps": [
+   {
+    "text_so_far": "The capital of the country of Zorbania is",
+    "top": [
+     [
+      " a",
+      0.1517
+     ],
+     [
+      " located",
+      0.1427
+     ],
+     [
+      " the",
+      0.0999
+     ]
+    ],
+    "chosen": " a"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a",
+    "top": [
+     [
+      " city",
+      0.1888
+     ],
+     [
+      " square",
+      0.07
+     ],
+     [
+      " large",
+      0.043
+     ]
+    ],
+    "chosen": " city"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city",
+    "top": [
+     [
+      " called",
+      0.2844
+     ],
+     [
+      " named",
+      0.1562
+     ],
+     [
+      " of",
+      0.103
+     ]
+    ],
+    "chosen": " called"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called",
+    "top": [
+     [
+      " Z",
+      0.1344
+     ],
+     [
+      " \"",
+      0.0375
+     ],
+     [
+      " the",
+      0.0163
+     ]
+    ],
+    "chosen": " Z"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Z",
+    "top": [
+     [
+      "or",
+      0.5328
+     ],
+     [
+      "oran",
+      0.0299
+     ],
+     [
+      "org",
+      0.0269
+     ]
+    ],
+    "chosen": "or"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zor",
+    "top": [
+     [
+      "ban",
+      0.3942
+     ],
+     [
+      "bon",
+      0.1223
+     ],
+     [
+      "ba",
+      0.0957
+     ]
+    ],
+    "chosen": "ban"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorban",
+    "top": [
+     [
+      "ia",
+      0.4515
+     ],
+     [
+      ".",
+      0.2253
+     ],
+     [
+      ",",
+      0.0666
+     ]
+    ],
+    "chosen": "ia"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania",
+    "top": [
+     [
+      ".",
+      0.3484
+     ],
+     [
+      " City",
+      0.2872
+     ],
+     [
+      ",",
+      0.1154
+     ]
+    ],
+    "chosen": "."
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania.",
+    "top": [
+     [
+      " The",
+      0.2951
+     ],
+     [
+      " It",
+      0.1491
+     ],
+     [
+      " This",
+      0.0497
+     ]
+    ],
+    "chosen": " The"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The",
+    "top": [
+     [
+      " city",
+      0.1898
+     ],
+     [
+      " population",
+      0.1392
+     ],
+     [
+      " capital",
+      0.1025
+     ]
+    ],
+    "chosen": " city"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The city",
+    "top": [
+     [
+      " is",
+      0.3893
+     ],
+     [
+      " has",
+      0.2391
+     ],
+     [
+      " consists",
+      0.065
+     ]
+    ],
+    "chosen": " is"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The city is",
+    "top": [
+     [
+      " divided",
+      0.135
+     ],
+     [
+      " surrounded",
+      0.1046
+     ],
+     [
+      " a",
+      0.0712
+     ]
+    ],
+    "chosen": " divided"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The city is divided",
+    "top": [
+     [
+      " into",
+      0.9445
+     ],
+     [
+      " in",
+      0.0234
+     ],
+     [
+      " by",
+      0.0095
+     ]
+    ],
+    "chosen": " into"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The city is divided into",
+    "top": [
+     [
+      " ",
+      0.2381
+     ],
+     [
+      " several",
+      0.1029
+     ],
+     [
+      " $",
+      0.0745
+     ]
+    ],
+    "chosen": " "
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The city is divided into ",
+    "top": [
+     [
+      "1",
+      0.3162
+     ],
+     [
+      "5",
+      0.1217
+     ],
+     [
+      "2",
+      0.1101
+     ]
+    ],
+    "chosen": "1"
+   },
+   {
+    "text_so_far": "The capital of the country of Zorbania is a city called Zorbania. The city is divided into 1",
+    "top": [
+     [
+      "0",
+      0.579
+     ],
+     [
+      "2",
+      0.1256
+     ],
+     [
+      "5",
+      0.0681
+     ]
+    ],
+    "chosen": "0"
+   }
+  ],
+  "final": "The capital of the country of Zorbania is a city called Zorbania. The city is divided into 10",
+  "step_ms": [
+   73.2,
+   74.4,
+   72.3,
+   73.1,
+   73.0,
+   73.0,
+   76.3,
+   76.6,
+   77.6,
+   77.5,
+   78.1,
+   77.8,
+   77.9,
+   78.1,
+   79.2,
+   79.2
+  ],
+  "step_ms_median": 77.5
+ }
+}
