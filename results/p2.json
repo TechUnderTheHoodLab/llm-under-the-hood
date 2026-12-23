@@ -611,6 +611,85 @@
     " tokens",
     "."
    ]
+  },
+  "Qwen4": {
+   "vocab_size": 248077,
+   "tokens": {
+    "en": 65,
+    "vi": 76,
+    "code": 60,
+    "numbers": 53
+   },
+   "vi_over_en": 1.17,
+   "showcase": {
+    "hello": [
+     "hello"
+    ],
+    " hello": [
+     " hello"
+    ],
+    " Hello": [
+     " Hello"
+    ],
+    " HELLO": [
+     " HEL",
+     "LO"
+    ],
+    " strawberry": [
+     " strawberry"
+    ],
+    " unbelievable": [
+     " unbelievable"
+    ],
+    " 1234567": [
+     " ",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    " 2026": [
+     " ",
+     "2",
+     "0",
+     "2",
+     "6"
+    ],
+    " nghiêng": [
+     " nghiêng"
+    ],
+    " Hà Nội": [
+     " Hà",
+     " Nội"
+    ]
+   },
+   "first_sentence_vi": [
+    "M",
+    "ô",
+    " hình",
+    " ngôn",
+    " ngữ",
+    " đọc",
+    " văn",
+    " bản",
+    " dưới",
+    " dạng",
+    " token",
+    "."
+   ],
+   "first_sentence_en": [
+    "A",
+    " language",
+    " model",
+    " reads",
+    " text",
+    " as",
+    " tokens",
+    "."
+   ]
   }
  },
  "chat_template": {
